@@ -1,0 +1,56 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# R
+.Rhistory
+.RData
+Rplots.pdf
+.Rproj.user/
+.Rcheck/
+renv/library/
+renv/.python/
+renv/staging/
+renv/sandbox/
+
+# Generated project outputs
+output/*
+!output/.gitkeep
+!output/figures/
+output/figures/*
+!output/figures/.gitkeep
+!output/tables/
+output/tables/*
+!output/tables/.gitkeep
+temp/*
+!temp/.gitkeep
+
+# Environment / secrets
+.env
+.Renviron
+
+# VS Code
+.vscode/
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+
+# LaTeX
+*.aux
+*.log
+*.synctex.gz
+*.bbl
+*.blg
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

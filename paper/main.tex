@@ -1,0 +1,437 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage[round]{natbib}
+\usepackage{bibunits}
+\usepackage{hyperref}
+\usepackage{adjustbox}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{threeparttable}
+\definecolor{leveltwogreen}{RGB}{0,120,90}
+\definecolor{levelthreepurple}{RGB}{120,50,150}
+\usepackage[markup=underlined]{changes}
+\definechangesauthor[name={Level 2}, color=leveltwogreen]{L2}
+\definechangesauthor[name={Level 3}, color=levelthreepurple]{L3}
+
+\hypersetup{
+  colorlinks=true,
+  citecolor=blue,
+  linkcolor=blue,
+  urlcolor=blue
+}
+
+\onehalfspacing
+\setlength{\parindent}{0.5in}
+\setcounter{secnumdepth}{3}
+\defaultbibliographystyle{apalike}
+
+\title{Financial education and the co-holding puzzle}
+\author{
+Lukas Menkhoff\thanks{Lukas Menkhoff, Humboldt-Universität zu Berlin, Kiel Institute for the World Economy, and DIW Berlin (German Institute for Economic Research), Germany; Email: lmenkhoff@diw.de}
+\and
+Maximilian Michael\thanks{Maximilian Michael, Kiel Institute for the World Economy and University of Kiel, Germany; Email: maximilian.michael@ifw-kiel.de}
+}
+\date{March 11, 2026}
+
+\begin{document}
+
+\begin{bibunit}
+
+\maketitle
+
+\begin{abstract}
+We collect 36 RCT-studies with 210,000 participants that report results of financial education on both savings and borrowing. Financial education increases savings and often also borrowing. These changes are positively correlated at the study and outcome level, consistent with the individual-level results from related literature establishing the co-holding puzzle. However, the co-holding reverses to a negative relation between changes in saving and borrowing when we exclude financial education programs delivered by financial institutions. This indicates that financial education can moderate the co-holding puzzle, if the program does not focus on increasing borrowing.
+\end{abstract}
+
+\vspace{2cm}
+
+\noindent \textbf{JEL Codes:} G51 (household saving borrowing); G53 (financial literacy); D14 (personal finance)
+
+\noindent \textbf{Keywords:} financial education, saving behavior, borrowing behavior, RCTs, meta-study, co-holding puzzle
+
+\vspace{0.5cm}
+
+\noindent \footnotesize We thank participants at the 2025 annual congress of the European Economic Association for helpful comments on an earlier version of this paper, in particular Tim Kaiser and Adam Lederer. This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. Declarations of interest: none.
+
+\newpage
+
+\section{Introduction}
+
+\normalsize Many individuals hold relatively low-return assets alongside high-interest debt. These assets may be regular savings accounts or shorter-term deposits, while debt often stems from credit card borrowing (e.g., \citealp{gross2002liquidity,bertaut2009credit,vihriala2025credit}). In principle, many individuals could improve their financial situation by repaying costly loans out of their lower-interest savings. Still, they persist in maintaining these co-holdings despite the clear financial disadvantage; this phenomenon is known as the ``co-holding puzzle.''
+
+Financial education could be a natural remedy for costly co-holdings. Successful financial education improves financial behavior, either through improved financial knowledge or through other mechanisms. These channels relate to the two main explanations of the co-holding puzzle. Regarding the ``financial frictions'' hypothesis (e.g., \citealp{telyukova2013household,druedahl2018precautionary,gorbachev2019credit}), financial education cannot overcome institutional frictions, but it can reduce frictions arising from limited financial knowledge. Regarding the ``mental accounting'' hypothesis, the other main explanation of the co-holding puzzle (e.g., \citealp{medina2025does,gathergood2026mental}), financial education may encourage behaviors such as bookkeeping that help moderate the effects of mental accounting.
+
+\added[id=L2]{Where existing financial education meta-analyses focus on average effects within domains, we study study-level implications for the co-holding puzzle by asking whether savings and debt-domain effects move together across RCTs, whether this differs for increase outcomes, and whether the relation changes with financial-institution involvement.}
+
+\added[id=L3]{We expect positive co-movement overall, but weaker or negative co-movement where financial-institution partners are absent.}
+
+A limitation of a meta-study approach on this topic is that the direct reduction of co-holding is rarely the goal of education programs. These programs mostly aim at both an increase in savings and a more responsible treatment of borrowing. \replaced[id=L2]{Thus, we use study-level evidence on the joint movement of saving and borrowing effects to assess implications for the co-holding puzzle.}{Thus, we use indirect information on joint saving and borrowing to test the implications of financial education for co-holding.} \replaced[id=L2]{We find no general study-level pattern consistent with reduced co-holding, as programs often aim to increase both saving and borrowing.}{We find that financial education programs do not generally reduce co-holding, as they often aim to increase both saving and borrowing.} However, when we restrict the sample to studies without general incentives for program implementers to increase borrowing, we find a tentatively negative relation between changes in saving and borrowing. \replaced[id=L2]{This indicates that financial education can moderate co-holding when program incentives are not oriented toward expanding borrowing.}{Thus, financial education seems able to moderate co-holding.}
+
+\section{Data and methods}
+
+\noindent \textbf{Data.} Our study examines all randomized controlled trials (RCTs) measuring causal effects of financial education on both savings and borrowing outcomes. We define key selection criteria as detailed in Appendix A and implement a comprehensive search strategy as is standard in studies like ours (see Appendix A).
+
+This systematic process identifies 36 RCT studies published through April 2024 meeting all inclusion criteria; 14 of these studies are new since the last comprehensive meta-analysis by \citet{kaiser2022financial}. A list of the selected studies, including some characteristics, is available in Appendix Table A1. From these studies, we extract 463 effect sizes, i.e. outcomes that can be interpreted as effects on savings or borrowing behavior.
+
+Our primary analysis focuses on economic effects by grouping comparable outcomes together. When aggregating across heterogeneous measures, we convert outcomes to standardized mean differences (Hedges' g) to enable comparison across studies and outcomes. \added[id=L2]{Hedges' \(g\) provides a common statistical scale; we interpret signs and co-movement, not welfare-equivalent magnitudes.} In a few cases, such as measuring debt distress, we standardize the direction of effects so that a positive sign consistently indicates an intended change in financial behavior.
+
+Table 1 provides summary statistics for our sample. The median sample size of studies is 1,310, the 36 studies are from 18 countries covering all income levels, the mean age of participants is almost 37 years, two-thirds of participants are female, and 76\% have more than primary education.
+
+\vspace{0.3cm}
+
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Descriptive Statistics}
+\label{tab:desc}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & N & Mean & Median & SD & Min/Max \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: Study-Level Characteristics}} \\
+\textbf{Study Composition} \\
+\hspace{1em}Sample size & 36 & 5,907 & 1,310 & 19,246 & 144/114,226 \\
+\textbf{Income Distribution (\%)} \\
+\hspace{1em}Low income economies & 36 & 33.3 & -- & -- & 0/100 \\
+\hspace{1em}Lower-middle income economies & 36 & 25.0 & -- & -- & 0/100 \\
+\hspace{1em}Upper-middle income economies & 36 & 25.0 & -- & -- & 0/100 \\
+\hspace{1em}High income economies & 36 & 16.7 & -- & -- & 0/100 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Panel B: Effect-Level Characteristics}} \\
+\textbf{Effect Sizes} \\
+\hspace{1em}Hedges' $g$ & 463 & 0.064 & 0.037 & 0.114 & -0.231/0.550 \\
+\hspace{1em}Standard error & 463 & 0.072 & 0.058 & 0.041 & 0.002/0.198 \\
+\addlinespace
+\textbf{Sample Characteristics} \\
+\hspace{1em}Mean age & 421 & 36.8 & 38.6 & 8.26 & 15.7/49.4 \\
+\hspace{1em}Share male (\%) & 437 & 33.5 & 40.0 & 25.5 & 0/100 \\
+\hspace{1em}Share high education (\%) & 379 & 76.3 & 100.0 & 42.6 & 0/100 \\
+\addlinespace
+\textbf{Share of Effects by Outcome Type (\%)} \\
+\hspace{1em}Debt management outcomes & 221 & 47.7 & -- & -- & 0/100 \\
+\hspace{1em}Savings outcomes & 242 & 52.3 & -- & -- & 0/100 \\
+\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Note:} This table presents descriptive statistics for our sample of 36 studies reporting 463 effect sizes. Panel A reports study-level characteristics. Sample size refers to the number of participants per study. Country income distribution follows the World Bank's country classification. Panel B reports characteristics at the effect size level. Sample characteristics include the mean age of participants, the proportion of male participants, and the share of participants with education above primary schooling. Outcome types categorize effects into debt management (e.g., borrowing behavior, loan repayment) and savings-related outcomes.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\vspace{0.3cm}
+
+\noindent \textbf{Methods.} Our main method focuses on the cross-study association between debt and savings effects (``fixed effects approach''). \added[id=L2]{We first collapse multiple outcomes into one debt and one savings estimate per study.} \replaced[id=L2]{Formally, we construct}{We first construct} study-level estimates for debt and savings separately. For each study $j$ and domain $k\in\{\mathrm{savings},\mathrm{debt}\}$, we compute an inverse-variance weighted average of all reported effect sizes in that study-domain cell\added{, using the estimated sampling variance of each effect size}:
+
+\begin{equation}
+\label{eq:study_domain_average}
+\hat{\theta}_{jk} =
+\frac{\sum_i \theta_{ijk}/\sigma_{ijk}^{2}}{\sum_i 1/\sigma_{ijk}^{2}},
+\end{equation}
+
+with corresponding standard error
+
+\begin{equation}
+\label{eq:study_domain_se}
+SE(\hat{\theta}_{jk}) =
+\sqrt{\frac{1}{\sum_i 1/\sigma_{ijk}^{2}}}.
+\end{equation}
+
+\added{Here, \(\sigma_{ijk}^{2}\) is the estimated sampling variance of Hedges' \(g\) so each effect receives inverse-variance weight \(1/\sigma_{ijk}^{2}\).} This yields one debt estimate and one savings estimate per study, with more precisely estimated outcomes receiving greater weight. We then regress the study-level savings estimate on the study-level debt estimate across studies using weighted least squares, with weights based on the combined uncertainty in both study-level estimates. Thus, studies with less precise debt or savings estimates receive less influence on the fitted slope. \added[id=L2]{This limits the influence of imprecise study-level pairs.}
+
+\begin{equation}
+\label{eq:wls_weight}
+w_j =
+\frac{1}{SE_{j,\mathrm{debt}}^{2}+SE_{j,\mathrm{savings}}^{2}}.
+\end{equation}
+
+As a robustness check, we also estimate a multivariate ``random-effects model'' in which debt and savings outcomes are stacked and jointly modeled with an unstructured between-study variance-covariance matrix, estimated by REML (Restricted Maximum Likelihood). From this model, we recover study-level predictions for both domains and examine their cross-study relationship. Unlike the primary specification, this approach imposes a joint covariance structure across domains and therefore serves as a complementary, more model-based check.
+
+\section{Results}
+
+\noindent \textbf{Effects of financial education.} Because our inclusion criteria target studies that jointly report saving- and borrowing-related outcomes, our sample is narrower than prior broad meta-studies such as \citet{kaiser2022financial}. Using the full set of coded outcomes and our main fixed-effects aggregation approach, the pooled mean effect is 0.015 for savings (95\% CI [0.013, 0.018]) and 0.002 for debt (95\% CI [-0.001, 0.005]). Thus, average effects are clearly larger and more precisely estimated for savings than for borrowing-related outcomes, a result in line with the literature (more details in the robustness section).
+
+\noindent \textbf{Correlation of study-level averages across all outcomes.} We first examine whether studies that report larger effects on savings also tend to report larger effects on borrowing when aggregating all outcomes within each domain. For each study, we independently estimate a precision-weighted average effect on savings and on debt, then regress the former on the latter using weighted least squares. Figure 1 plots study-level estimates for debt against savings. The estimated slope is 1.214 (95\% CI [0.420, 2.008]), indicating a statistically significant positive association: studies finding larger savings effects also tend to report larger debt effects. This positive relationship suggests a shared study-level ``strength'' (possibly due to implementation quality, intervention intensity, or participant characteristics) that lifts outcomes in both domains simultaneously.
+
+\vspace{0.3cm}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Study-Level Effects: All Debt and Savings Outcomes (n = 36 Studies)}
+\label{fig:all_outcomes}
+\includegraphics[width=\textwidth]{figures/figure_1_all_outcomes.pdf}
+\vspace{0.3cm}
+\begin{minipage}{\textwidth}
+\scriptsize
+\textit{Note:} Each point represents a study's independently estimated effect on debt (x-axis) and savings (y-axis), computed as precision-weighted averages of all reported effect sizes within each domain. Effect sizes are standardized mean differences (Hedges' g). The solid line shows the fitted weighted least squares relationship, with weights reflecting combined estimation uncertainty on both axes. The shaded area indicates the 95\% confidence interval. Larger dots represent studies with higher weight.
+\end{minipage}
+\end{figure}
+\vspace{0.3cm}
+
+\noindent \textbf{Correlated effects for debt and savings increase outcomes.} While the aggregate analysis provides insight into overall program effectiveness, the co-holding puzzle specifically concerns the relationship between debt and savings accumulation rather than broader financial behaviors such as repayment patterns or financial distress. Thus, we restrict our analysis to outcomes that directly measure debt or savings increases (such as loan take-up, debt amounts, active saving behavior, and savings stocks). This subsample includes 24 studies with 190 effect sizes\footnote{The narrower coding explains why some studies move across figures: for example, \citet{theodos2018client} combines ``negative'' borrowing outcomes, such as lower total debt, with ``positive'' credit-management outcomes such as a higher number of cured trades (not included in Figure 2).} (reflecting the narrower restriction to increase-related outcomes) covering in total 63,000 participants (descriptive statistics in Appendix Table A2). The pooled mean effect on savings is 0.0934 and on debt 0.0056. Figure 2 plots the independently estimated study-level effects, with regressing savings on debt yielding a positive but statistically insignificant slope of 0.39 (95\% CI [-0.19, 0.98], p = 0.18). \replaced{This positive estimate suggests that financial education interventions increasing savings may also increase borrowing, although the slope is not statistically significant.}{This suggests that financial education interventions increasing savings also tend to increase borrowing.}
+
+\vspace{0.3cm}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Study-Level Effects: Debt and Savings Increase Outcomes (n = 24 Studies)}
+\label{fig:increase_outcomes}
+\includegraphics[width=\textwidth]{figures/figure_2_increase_outcomes.pdf}
+\vspace{0.3cm}
+\begin{minipage}{\textwidth}
+\scriptsize
+\textit{Note:} Each point represents a study's independently estimated effect on debt increase (x-axis) and savings increase (y-axis), computed as precision-weighted averages of reported effect sizes within each domain. Debt increase outcomes include loan take-up and debt amounts; savings increase outcomes include active saving and savings stocks. Point shapes indicate the type of financial institution involved in program delivery (see Table A1). The four regression lines show weighted least squares fits as financial institution partners are progressively excluded: all 24 studies (slope = 0.39), excluding banks (slope = 0.24), additionally excluding for-profit MFIs (slope = 0.13), and excluding all FI partners (slope = -0.31). Larger symbols represent studies with higher weight.
+\end{minipage}
+\end{figure}
+\vspace{0.3cm}
+
+\noindent \textbf{Correlated effects for further sub-samples.} However, the above analysis does not differentiate between the diverse goals of financial education with respect to borrowing behavior. Many studies aim to increase borrowing because they are linked to information about a specific loan product. A typical example is a financial institution introducing a new loan product while simultaneously providing a financial education program. In such a setting, the program implementer will regard the intervention as successful if borrowing increases. Still, there are other financial education programs in which the program implementer has no intention of changing borrowing volumes, or in which situations of over-borrowing are explicitly addressed. In these latter cases, program success would imply either no increase in borrowing or even a decline.
+
+\replaced{Therefore, it seems crucial to account for the incentives surrounding the borrowing component of financial education programs.}{Therefore, it seems crucial to control for the purpose of the borrowing component of financial education programs.} Unfortunately, the respective goals stated in published research are often unclear or at least open to interpretation. To circumvent this fuzziness in coding, we propose an alternative approach, namely controlling for the institution running the education program. We assume that financial institutions have a (profit) motive to increase borrowing volumes and that this motive is stronger for more formal financial institutions. Accordingly, we stepwise reduce the sample of all 24 institutions implementing the education programs. First, we exclude three formal financial institutions, leaving us with 21 studies. We then exclude another five for-profit institutions, reducing the sample to 16 studies. Finally, we exclude all remaining non-profit financial institutions, resulting in a sample of 9 studies.
+
+The three resulting additional regression lines, each representing one of these sub-samples, are also shown in Figure 2. \replaced{The pattern supports our interpretation: weaker profit motives are associated with smaller slopes, turning negative in the non-FI subsample. Given the small samples, we interpret this as suggestive evidence that financial education can moderate co-holding when implementers lack incentives to expand borrowing.}{As expected, weaker profit motives are associated with smaller regression coefficients, and once only non-financial institutions are considered, the coefficient turns negative. While we do not want to overinterpret this finding given the limited number of studies and the insignificant regression coefficients, it suggests that financial education can moderate the effects of co-holding if the program implementer is not inherently interested in increasing borrowing.}
+
+\section{Discussion and robustness}
+
+\noindent \textbf{Discussion.} While these study-level data provide suggestive evidence, they cannot test whether co-holding at the individual level is affected. Theoretically, it is possible that some individuals increase savings while reducing borrowing, whereas others increase borrowing due to the treatment but do not increase savings. Still, it seems unlikely that such mechanisms dominate, especially because the relationship between changes in saving and borrowing holds not only qualitatively but also, to some extent, quantitatively.
+
+The evidence presented above shows that controlling debt, or even reducing it, is the crucial part of financial education if the co-holding phenomenon is to be mitigated. However, the debt component of financial education usually does not aim to reduce borrowing per se. Instead, it often promotes the take-up of specific new borrowing products, a shift in borrowing from consumption to investment purposes, and the use of cheaper forms of borrowing. To shed more light on these issues, we briefly discuss a few studies of particular interest.
+
+\added[id=L3]{Several mechanisms are consistent with this pattern, although we cannot identify them separately here: product bundling and productive-investment borrowing can raise savings and debt together, while mental accounting may preserve both.}
+
+Starting with a study from the upper-right of Figure 2, \citet{sayinzoga2016financial} after training village-bank clients, find higher saving and higher borrowing (plus more start-ups), consistent with expanding capability rather than cutting liabilities. Responsible borrowing is a focus of \citet{carter2016savings} whose treatment causes growth in formal savings alongside productive investment. An exception regarding the training goal is \citet{collins2013impacts}, who studies low-income credit-constrained households within a housing self-sufficiency program and finds that better financial knowledge leads to greater use of credit in a liquidity-constrained \replaced{population.}{populationI thi.} By contrast, \citet{theodos2018client} evaluate client-led financial coaching focused on budgeting and debt pay-down and find sizable debt reductions at one site. Still, a counterexample is \citet{horn2026five}, who design a curriculum that directly discourages borrowing yet find no significant treatment effect.
+
+Overall, individuals do not automatically use additional savings to reduce borrowing, which supports the mental accounting hypothesis. However, if financial education explicitly targets reduced borrowing, it may help mitigate the co-holding puzzle.
+
+\noindent \textbf{Robustness.} (i) To make our overall result reported in Figure 1 fully comparable with the meta-analytic literature, pooled effects are estimated using robust variance estimation (RVE). Using the full set of coded outcomes, the pooled mean effect is 0.070 for savings (95\% CI [0.042, 0.097]) and 0.021 for debt (95\% CI [0.005, 0.038]), i.e. close to effects provided in the literature, such as \citet{kaiser2022financial} (details in Appendix B).
+
+(ii) We re-estimate the study-level association using a bivariate random-effects model that jointly estimates debt and savings effects within a unified framework (details in Appendix B). In the full sample, regressing the resulting study-level predictions on each other yields a slope of 1.47 (95\% CI [1.15, 1.78]). In the increases-only restriction, the slope is 2.06 (95\% CI [1.51, 2.61]). These slopes are substantially larger than those obtained under our primary specification, and they are both significant, consistent with the expected upward bias from model-imposed cross-domain shrinkage discussed in the methods section.
+
+(iii) To assess whether our findings are robust to publication bias, we employ the Precision-Effect Test and Precision-Effect Estimate with Standard Error (PET-PEESE) methodology (e.g., \citealp{ioannidis2017power}) as well as the \citet{andrews2019identification} selection model. We confirm that increased savings are not related to less borrowing (details in Appendix B).
+
+\section{Conclusions}
+
+We compile a sample of all available 36 RCTs on financial education that each cover two outcome fields, i.e. savings and borrowing. Financial education has a clear positive effect on savings and a marginal effect on borrowing. At the study and at the outcome level, the increase in savings does not correlate with reduced borrowing. The reason is that many studies explicitly aim for increasing borrowing. Thus, if we control for this effect, we find that financial education can moderate the co-holding puzzle as the relation in changes of saving and borrowing becomes negative.
+
+\added[id=L3]{For policy, the results suggest that financial education should not be evaluated only by whether savings increase. If reducing costly co-holding is the goal, evaluations should track savings and borrowing jointly and distinguish general education from credit-linked delivery.}
+
+\nocite{gathergood2014selfcontrol}
+\putbib[refs_meta]
+\end{bibunit}
+
+\clearpage
+
+\begin{bibunit}
+
+\begin{center}
+ONLINE APPENDIX
+
+to accompany
+
+Financial education and the co-holding puzzle
+\end{center}
+
+\noindent Appendix A: Data collection (in more detail)
+
+\noindent Appendix B: Robustness checks
+
+\section*{Appendix A: Data collection (in more detail)}
+
+Our study examines randomized controlled trials (RCTs) measuring causal effects of financial education on both savings and borrowing outcomes. We define four key selection criteria that follow the meta-analytical protocol established by \citet{lipsey2001practical}: first, studies must employ random assignment between treatment and control groups to ensure high internal validity. Second, papers need to report sufficient statistical detail (means, standard deviations, effect estimates) to compute standardized effect sizes and their standard errors. Third, financial education must be the primary intervention component - we exclude studies where additional treatments like subsidized accounts or monetary incentives could confound the education effect. Fourth, studies must report effects on both debt-related outcomes (e.g., borrowing amounts, debt take-up, default/delinquency) and saving-related outcomes (e.g., formal/informal savings amounts, saving probability, changes in savings stock).
+
+We implement a comprehensive search strategy across multiple academic databases including JStor, RePEc, and NBER working papers. Our keyword searches combine terms like ``financial literacy,'' ``financial education,'' ``credit,'' ``debt,'' ``savings,'' ``RCT,'' and ``intervention'' in various Boolean configurations. After initial screening, we conduct full-text review of potentially eligible papers using our pre-specified criteria. For borderline cases involving complex experimental designs or partial outcome reporting, we examine supplementary materials to verify whether available data permit effect size calculation for both domains. By focusing on intention-to-treat (ITT) estimates, we preserve the initial randomization embedded in each trial's design, ensuring that treatment and control groups remain statistically comparable regardless of factors like non-compliance or attrition. \replaced{We retain only main ITT effects, excluding interaction and secondary estimates to preserve cross-trial comparability and avoid overweighting studies with many ancillary specifications.}{Furthermore, in order to maintain focus on central program outcomes, we only consider each study's main results. We do not include interaction terms or other secondary analyses.}
+
+A list of the 36 studies including some characteristics is available in Table A1. From these studies, we extract 463 effect sizes. While we code multiple estimates per study when different outcomes, follow-up periods, or treatment arms are reported, we exclude redundant estimates from robustness checks or purely exploratory analyses. For each study in our sample, we code all outcomes that could be interpreted as effects on either savings or borrowing behavior. This results in a heterogeneous set of outcome measures spanning different aspects of financial decision-making.
+
+Our analysis employs two complementary approaches of effect size measurement. Our primary analysis focuses on real economic effects by grouping comparable outcomes together. When aggregating across heterogeneous measures, we convert outcomes to standardized mean differences (Hedges' g)\footnote{In order to ensure that all results are expressed on a comparable metric, we transform each reported treatment--control difference into the bias-corrected standardized mean difference known as Hedges' g. Specifically, for each study \(j\), the standardized mean difference is given by: \(g_j = \frac{M_T-M_C}{SD_p}\), where we scale the difference between treatment \(M_T\) and control \(M_C\) outcomes by the pooled standard deviation \(SD_p = \sqrt{\frac{(n_T - 1)SD_T^2 + (n_C - 1)SD_C^2}{n_T + n_C - 2}}\), where \(n_t\) and \(n_c\) are the sample sizes, and \(SD_t\) and \(SD_c\) are the standard deviations in the treatment and control groups, respectively. Additionally, we compute the standard error of \(g_j\), which captures the precision of the standardized effect-size estimate: \(SE_g = \sqrt{\frac{n_T+n_C}{n_T n_C} + \frac{g_j^2}{2(n_T+n_C)}}\).} to enable comparison across studies and outcomes (e.g., \citealp{hedges2010robust}), and if necessary we use an approximation approach\footnote{However, extracting Hedges' $g$ requires adequate data on the outcome's variance within both groups, a requirement that many studies in our sample did not fulfill. In those instances, we rely on the approximation approach detailed by \citet{borenstein2009introduction} to compute Hedges' $g$ from regression coefficients, standard errors, or other indirectly reported statistics.}. In a few cases we standardize the direction of effects so that a positive sign consistently indicates an intended or beneficial change in financial behavior. For instance, when studies report effects on credit delinquencies or loan defaults, we reverse-code the effects such that a positive value represents an improvement (i.e., a reduction in delinquencies or defaults). This standardization is straightforward for outcomes with clear normative implications for financial wellbeing.
+
+However, for certain outcomes, particularly those related to general borrowing behavior, the appropriate directional coding is less obvious since increased borrowing could be either beneficial or detrimental depending on the context and purpose. In these cases, we base our coding decisions on the stated goals of the intervention as described in the original studies. In cases where the intervention's intended direction of impact is not clearly specified, we maintain the original direction of the effect as reported in the study to avoid imposing potentially incorrect assumptions about the desirability of the outcome.
+
+\newpage
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{table}{0}
+
+\vspace{0.3cm}
+
+{\scriptsize
+\begin{longtable}{r>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{2.4cm}rr>{\raggedright\arraybackslash}p{2.6cm}}
+\caption{Overview of Included Studies}
+\label{tab:included_studies} \\
+\toprule
+ & Study & Country & Mean Age & Sample Size & FI Partner \\
+\midrule
+\endfirsthead
+\multicolumn{6}{l}{\textit{Table \ref{tab:included_studies} continued}} \\
+\toprule
+ & Study & Country & Mean Age & Sample Size & FI Partner \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+1  & \citet{abarcar2020financial}$^{*}$        & Philippines    & 42.4 & 1,800   & Non-profit MFI \\
+2  & \citet{abebe2018changing}                & Ethiopia       & 36.8 & 508     & \\
+3  & \citet{attanasio2019freeing}$^{*}$      & Colombia       & 39.0 & 3,136   & Bank \\
+4  & \citet{berg2017harnessing}$^{*}$          & South Africa   & 31.7 & 1,031   & \\
+5  & \citet{boyd2023effectiveness}$^{*}$ & Peru           & --   & 1,801   & For-profit MFI \\
+6  & \citet{bruhn2016impact}$^{*}$          & Brazil         & 16.0 & 25,000  & Bank \\
+7  & \citet{bruhn2014minimal}                & Mexico         & 32.7 & 3,503   & Bank \\
+8  & \citet{buvinic2020can}            & Indonesia      & 37.6 & 2,840   & Bank \\
+9  & \citet{calderone2018financial}$^{*}$      & India          & 44.9 & 3,000   & For-profit MFI \\
+10 & \citet{carpena2020causal}              & India          & 38.6 & 1,328   & Non-profit MFI \\
+11 & \citet{carter2016savings}$^{*}$         & Mozambique     & 46.2 & 1,589   & Bank \\
+12 & \citet{chiwaula2020combining}             & Malawi         & 39.0 & 640     & For-profit MFI \\
+13 & \citet{collins2013impacts}$^{*}$               & USA            & 39.1 & 144     & \\
+14 & \citet{collins2016role}           & USA            & 39.2 & 1,001   & Non-profit MFI \\
+15 & \citet{coville2019nollywood}$^{*}$        & Nigeria        & 37.8 & 2,938   & For-profit MFI \\
+16 & \citet{dalla2019activating}     & India          & 37.2 & 213     & Non-profit MFI \\
+17 & \citet{dalla2021money}     & India          & --   & 173     & Non-profit MFI \\
+18 & \citet{doi2014you}$^{*}$            & Indonesia      & 41.0 & 400     & \\
+19 & \citet{falconier2023together}            & USA            & 39.9 & 292     & \\
+20 & \citet{field2010traditional}$^{*}$          & India          & 35.5 & 636     & For-profit MFI \\
+21 & \citet{flory2018formal}                       & Malawi         & 41.0 & 2,335   & For-profit MFI \\
+22 & \citet{french2021effectiveness}$^{*}$         & United Kingdom & 39.6 & 500     & Non-profit MFI \\
+23 & \citet{frisancho2023school}$^{*}$             & Peru           & 15.7 & 20,000  & \\
+24 & \citet{frisancho2023can}$^{*}$      & Peru           & 16.6 & 390     & \\
+25 & \citet{gine2014money}$^{*}$    & Pakistan       & 37.6 & 4,161   & Non-profit MFI \\
+26 & \citet{grohmann2022effect}$^{*}$       & Uganda         & 37.6 & 500     & \\
+27 & \citet{hakizimfura2018decentralized}$^{*}$    & Rwanda         & 45.6 & 4,030   & Non-profit MFI \\
+28 & \citet{horn2026five}$^{*}$           & Uganda         & 23.8 & 2,810   & For-profit MFI \\
+29 & \citet{ibarra2017learning}               & Mexico         & 46.0 & 114,226 & Bank \\
+30 & \citet{kaiser2022active}$^{*}$   & Uganda         & 37.7 & 1,291   & \\
+31 & \citet{karlan2011teaching}$^{*}$   & Peru           & --   & 4,591   & Non-profit MFI \\
+32 & \citet{mckenzie2022aspirations}$^{*}$       & Philippines    & 47.1 & 3,757   & Non-profit MFI \\
+33 & \citet{sayinzoga2016financial}$^{*}$      & Rwanda         & 39.9 & 360     & Non-profit MFI \\
+34 & \citet{seshan2012transnational}$^{*}$       & Qatar          & 40.3 & 232     & \\
+35 & \citet{steinert2018household}             & South Africa   & 49.4 & 552     & \\
+36 & \citet{theodos2018client}$^{*}$        & USA            & 43.9 & 945     & \\
+\end{longtable}
+}
+
+\begin{center}
+\begin{minipage}{0.95\textwidth}
+\vspace{0.3cm}
+\scriptsize
+\textit{Note:} This table provides an overview of all studies included in our meta-analysis. Sample mean age is reported in years. Sample size refers to the total number of participants in the experiment. The FI Partner column indicates the type of financial institution involved in program delivery: ``Bank'' denotes a commercial or mainstream bank; ``For-profit MFI'' a microfinance bank or commercial microfinance institution; ``Non-profit MFI'' a non-profit, member-based, or cooperative microfinance organization (e.g., SACCOs, credit unions). Studies without a label had no financial institution implementing partner. Marked studies ($^{*}$) belong to the debt-and-savings-increase sample. \deleted{The bottom panel reports cumulative sample sizes for these marked studies only, as financial institution partners are progressively excluded.}
+\end{minipage}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Descriptive Statistics for Study Sample with Debt and Savings Increase Outcomes}
+\label{tab:desc_24subset}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+ & N & Mean & Median & SD & Min/Max \\
+\midrule
+\multicolumn{6}{l}{\textit{Panel A: Study-Level Characteristics}} \\
+\textbf{Study Composition} \\
+\hspace{1em}Sample size & 24 & 2,647.7 & 1,694.5 & 3,968.3 & 144/20,000 \\
+\textbf{Income Distribution (\%)} \\
+\hspace{1em}Low income economies & 24 & 37.5 & -- & -- & 0/100 \\
+\hspace{1em}Lower-middle income economies & 24 & 20.8 & -- & -- & 0/100 \\
+\hspace{1em}Upper-middle income economies & 24 & 25.0 & -- & -- & 0/100 \\
+\hspace{1em}High income economies & 24 & 16.7 & -- & -- & 0/100 \\
+\addlinespace
+\multicolumn{6}{l}{\textit{Panel B: Effect-Level Characteristics}} \\
+\textbf{Effect Sizes} \\
+\hspace{1em}Hedges' $g$ & 190 & 0.074 & 0.055 & 0.120 & -0.231/0.550 \\
+\hspace{1em}Standard error & 190 & 0.075 & 0.057 & 0.036 & 0.017/0.180 \\
+\addlinespace
+\textbf{Sample Characteristics} \\
+\hspace{1em}Mean age & 171 & 38.7 & 39.0 & 7.3 & 15.7/47.1 \\
+\hspace{1em}Share male (\%) & 173 & 40.0 & 30.0 & 30.0 & 0/100 \\
+\hspace{1em}Share high education (\%) & 143 & 80.0 & 100.0 & 40.0 & 0/100 \\
+\addlinespace
+\textbf{Share of Effects by Outcome Type (\%)} \\
+\hspace{1em}Debt increase outcomes & 62 & 32.6 & -- & -- & 0/100 \\
+\hspace{1em}Savings increase outcomes & 128 & 67.4 & -- & -- & 0/100 \\
+\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\begin{tablenotes}[flushleft]
+\scriptsize
+\item \textit{Note:} This table presents descriptive statistics for our sample of 24 studies reporting 190 effect sizes. Panel A reports study-level characteristics. Sample size refers to the number of participants per study. Country income distribution follows the World Bank's country classification. Panel B reports characteristics at the effect size level. Sample characteristics include the mean age of participants, the proportion of male participants, and the share of participants with education above primary schooling. \replaced{Outcome types categorize effects into debt-increase and savings-increase outcomes.}{Outcome types categorize effects into debt management and savings-related outcomes.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\vspace{0.3cm}
+
+\clearpage
+
+\section*{Appendix B: Robustness checks}
+
+This appendix provides more details regarding the robustness checks (i) to (iii) shortly described in the main text in Section 4.
+
+\noindent \textbf{Robustness check (i).} Our main analysis uses a study-level fixed-effects aggregation procedure rather than a conventional meta-analysis over all effect sizes. We chose this approach because the main object of interest is the cross-study relationship between debt and savings effects. We therefore first collapse multiple outcomes within each study-domain cell into one study-level estimate and then relate these study-level debt and savings effects across studies. For consistency, the pooled effects reported in the main text use the same fixed-effects logic.
+
+Because this approach is less standard in the meta-analysis literature, we additionally report robust variance estimation (RVE) results here for comparison. RVE allows multiple dependent effect sizes from the same study to enter the analysis while adjusting standard errors for within-study dependence. We estimate intercept-only correlated-effects models, so the reported coefficients correspond to pooled mean effects within each domain.
+
+The RVE results are consistent with the main findings. For the full set of outcomes, the pooled effect is 0.021 for debt (95\% CI [0.005, 0.038]) and 0.070 for savings (95\% CI [0.042, 0.097]). For the subset of studies contributing to both debt-increase and savings-increase outcomes, the pooled effect is 0.023 for debt increase (95\% CI [-0.006, 0.052]) and 0.066 for savings increase (95\% CI [0.031, 0.102]). These pooled effects are also in line with the broader meta-analytic literature (\citealp{kaiser2022financial}: debt 0.042 and savings 0.097), which likewise tends to find larger and more robust average effects for savings than for borrowing-related outcomes.
+
+\noindent \textbf{Robustness check (ii).} We reproduce the co-holding scatterplots, i.e. Figures 1 and 2, under a bivariate random-effects specification. This model jointly estimates debt and savings effects by specifying that study-level deviations follow a bivariate normal distribution with an unstructured variance-covariance matrix, estimated via REML. The resulting study-level predictions combine the pooled mean with empirical Bayes estimates (BLUPs) that are partially shrunk toward the grand mean, with the degree of shrinkage depending on each study's precision and the estimated between-study correlation between domains. Because this model uses the estimated cross-domain correlation to construct its study-level predictions, the resulting scatter partially reflects model-imposed structure rather than raw data patterns. We report these results as a robustness check to verify that our conclusions do not hinge on the choice of estimation approach.
+
+In the full sample (Figure B1), regressing study-level savings predictions on debt predictions yields a slope of 1.47 (95\% CI [1.15, 1.78], N = 36). In the increases-only restriction (Figure B2), the slope is 2.06 (95\% CI [1.51, 2.61], N = 24). Both slopes are considerably steeper than those obtained under the primary independent estimation approach, consistent with the cross-domain shrinkage inherent in the bivariate model inflating the observed association.
+
+\noindent \textbf{Robustness check (iii).} As an additional robustness check, we assess whether selective reporting distorts our pooled effects using two complementary correction strategies. First, we implement PET-PEESE, i.e., small-study-effects regressions that extrapolate the effect toward infinite precision. PET is the more conservative specification, while PEESE typically provides less downward-biased estimates when a nonzero underlying effect is present. Second, we apply the \citet{andrews2019identification} selection model, which explicitly estimates the relative publication probability of statistically insignificant results and uses this to recover a bias-corrected pooled effect under a structural model of selective publication.
+
+Across methods, the qualitative pattern remains unchanged and aligns with our main results. For debt outcomes, the publication-bias-corrected estimates range from a small negative value under PET (-0.012, 95\% CI [-0.034, 0.010]) to near zero under PEESE (0.004, 95\% CI [-0.012, 0.020]) and a modest positive effect under Andrews and Kasy (0.026, 95\% CI [0.008, 0.044]), compared to the uncorrected RVE mean of 0.021. For savings outcomes, the corrected estimates remain positive across specifications, with PET yielding 0.018 (95\% CI [-0.026, 0.061]), PEESE 0.047 (95\% CI [0.017, 0.078]), and Andrews and Kasy 0.061 (95\% CI [0.023, 0.100]), compared to the uncorrected RVE mean of 0.070. Thus, while publication-bias corrections attenuate the pooled savings effect and lead to less stable conclusions for debt, they do not overturn the main qualitative finding: savings effects remain larger and more robust than debt-related effects.
+
+\renewcommand{\thefigure}{B\arabic{figure}}
+\setcounter{figure}{0}
+
+\vspace{0.3cm}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Joint bivariate random-effects estimates: All Debt and Savings Outcomes (n = 36 Studies)}
+\label{fig:mv_re_all}
+\includegraphics[width=\textwidth]{figures/appendix_b1_mv_re_all_outcomes.pdf}
+\vspace{0.3cm}
+\begin{minipage}{\textwidth}
+\scriptsize
+\textit{Note:} Each point represents a study's predicted effect on debt (x-axis) and savings (y-axis), estimated using multivariate random-effects meta-analysis. Effect sizes are standardized and represent the sum of the pooled mean and study-specific BLUP. The solid line shows the fitted linear relationship with a 95\% confidence interval (shaded area). Sample includes 36 studies reporting both debt and savings outcomes.
+\end{minipage}
+\end{figure}
+\vspace{0.3cm}
+
+\vspace{0.3cm}
+
+\begin{figure}[!htbp]
+\centering
+\caption{Joint bivariate random-effects estimates: Debt and Savings Increase Outcomes (n = 24 Studies)}
+\label{fig:mv_re_increase}
+\includegraphics[width=\textwidth]{figures/appendix_b2_mv_re_increase_outcomes.pdf}
+\vspace{0.3cm}
+\begin{minipage}{\textwidth}
+\scriptsize
+\textit{Note:} Each point represents a study's predicted effect on debt increase (x-axis) and savings increase (y-axis), estimated using multivariate random-effects meta-analysis. Effect sizes are standardized and represent the sum of the pooled mean and study-specific BLUP. Debt increase outcomes include loan take-up and debt amounts; savings increase outcomes include active saving and savings stocks. The solid line shows the fitted linear relationship with 95\% confidence interval (shaded area). Sample includes 24 studies reporting both types of outcomes.
+\end{minipage}
+\end{figure}
+\vspace{0.3cm}
+
+\clearpage
+
+\nocite{borenstein2009introduction,hedges2010robust,lipsey2001practical,stanley2014meta,tanner2014robust,tanner2016handling}
+\putbib[refs_meta]
+\end{bibunit}
+
+\end{document}
