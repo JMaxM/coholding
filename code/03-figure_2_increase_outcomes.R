@@ -1,6 +1,6 @@
 ###
 # 03 - Figure 2: Debt And Savings Increase Outcomes
-# 260512
+# 260608
 ###
 
 source("code/functions/coholding_helpers.R")
@@ -11,17 +11,35 @@ ensure_project_dirs()
 obj <- load_coholding_data()
 stamp <- format(Sys.Date(), "%y%m%d")
 
-# 1 - build subset estimates ----
+# 1 - build binary FI-group estimates ----
 
-subset_results <- build_increase_subset_results(
+fi_results <- build_increase_fi_binary_results(
   obj$dataset,
   debt_outcomes = obj$debt_outcomes,
   savings_outcomes = obj$savings_outcomes
 )
 
-all_results <- subset_results$all_results
-pooled_studies <- subset_results$pooled_studies
-regressions <- subset_results$regressions
+pooled_studies <- fi_results$pooled_studies
+regressions <- fi_results$regressions
+slope_difference <- fi_results$slope_difference
+
+full_sample_fit <- stats::lm(
+  pooled_effect_savings ~ pooled_effect_debt,
+  data = pooled_studies,
+  weights = precision_weight
+)
+full_sample_ci <- stats::confint(full_sample_fit)["pooled_effect_debt", ]
+full_sample_summary <- summary(full_sample_fit)
+full_sample_regression <- tibble::tibble(
+  sample = "Full increase sample",
+  n_studies = nrow(pooled_studies),
+  slope = unname(stats::coef(full_sample_fit)["pooled_effect_debt"]),
+  intercept = unname(stats::coef(full_sample_fit)["(Intercept)"]),
+  ci_lb = unname(full_sample_ci[1]),
+  ci_ub = unname(full_sample_ci[2]),
+  p_value = unname(full_sample_summary$coefficients["pooled_effect_debt", "Pr(>|t|)"]),
+  r2 = full_sample_summary$r.squared
+)
 
 # 2 - plot ----
 
@@ -33,43 +51,22 @@ max_val_x <- max(pooled_studies$pooled_effect_debt, na.rm = TRUE) + x_pad
 min_val_y <- min(pooled_studies$pooled_effect_savings, na.rm = TRUE) - y_pad
 max_val_y <- max(pooled_studies$pooled_effect_savings, na.rm = TRUE) + y_pad
 
-line_types <- c(
-  "All studies" = "solid",
-  "Excl. banks" = "dashed",
-  "Excl. for-profit MFIs" = "dotdash",
-  "Excl. all FI partners" = "dotted"
+group_colors <- c(
+  "No FI partner" = "#E41A1C",
+  "Any FI partner" = "#377EB8"
 )
 
-dot_shapes <- c(
-  "Retained (full sample)" = 1,
-  "Dropped: banks" = 16,
-  "Dropped: for-profit MFIs" = 15,
-  "Dropped: non-profit MFIs" = 17
+group_shapes <- c(
+  "No FI partner" = 1,
+  "Any FI partner" = 16
 )
 
-label_x_positions <- c(
-  "All studies" = 0.28,
-  "Excl. banks" = 0.21,
-  "Excl. for-profit MFIs" = 0.15,
-  "Excl. all FI partners" = 0.08
+group_linetypes <- c(
+  "No FI partner" = "dotted",
+  "Any FI partner" = "solid"
 )
 
-label_y_nudge <- c(
-  "All studies" = 0.019,
-  "Excl. banks" = 0.020,
-  "Excl. for-profit MFIs" = 0.013,
-  "Excl. all FI partners" = -0.020
-)
-
-reg_summary <- regressions |>
-  dplyr::mutate(
-    subset = factor(subset, levels = names(FI_EXCLUSIONS)),
-    x = unname(label_x_positions[as.character(subset)]),
-    y = intercept + slope * x + unname(label_y_nudge[as.character(subset)]),
-    label_text = sprintf("slope = %.2f", slope)
-  )
-
-discussion_ids <- c(4, 15, 17, 34, 41, 44)
+discussion_ids <- c(41, 44)
 label_studies <- pooled_studies |>
   dplyr::filter(study_id_num %in% discussion_ids)
 
@@ -80,18 +77,15 @@ fig <- ggplot2::ggplot() +
       x = pooled_effect_debt,
       y = pooled_effect_savings,
       size = precision_weight,
-      shape = dot_group
+      shape = fi_group,
+      color = fi_group
     ),
-    color = "#E41A1C",
     alpha = 0.9,
     stroke = 1
   ) +
   ggplot2::scale_size_continuous(range = c(2, 7), guide = "none") +
-  ggplot2::scale_shape_manual(
-    values = dot_shapes,
-    name = "Study type",
-    breaks = names(dot_shapes)
-  ) +
+  ggplot2::scale_shape_manual(values = group_shapes, name = NULL) +
+  ggplot2::scale_color_manual(values = group_colors, name = NULL) +
   ggrepel::geom_text_repel(
     data = label_studies,
     ggplot2::aes(
@@ -111,26 +105,34 @@ fig <- ggplot2::ggplot() +
     show.legend = FALSE
   ) +
   ggplot2::geom_smooth(
-    data = all_results,
+    data = pooled_studies,
+    ggplot2::aes(
+      x = pooled_effect_debt,
+      y = pooled_effect_savings,
+      weight = precision_weight
+    ),
+    method = "lm",
+    se = FALSE,
+    linewidth = 0.9,
+    color = "grey45",
+    linetype = "longdash",
+    show.legend = FALSE
+  ) +
+  ggplot2::geom_smooth(
+    data = pooled_studies,
     ggplot2::aes(
       x = pooled_effect_debt,
       y = pooled_effect_savings,
       weight = precision_weight,
-      linetype = subset
+      color = fi_group,
+      linetype = fi_group
     ),
     method = "lm",
     se = FALSE,
     linewidth = 1,
-    color = "#377EB8"
+    show.legend = TRUE
   ) +
-  ggplot2::geom_text(
-    data = reg_summary,
-    ggplot2::aes(x = x, y = y, label = label_text),
-    size = 3.3,
-    color = "#377EB8",
-    show.legend = FALSE
-  ) +
-  ggplot2::scale_linetype_manual(values = line_types, name = "Regression") +
+  ggplot2::scale_linetype_manual(values = group_linetypes, name = NULL) +
   ggplot2::geom_hline(yintercept = 0, linetype = "dashed", alpha = 0.5) +
   ggplot2::geom_vline(xintercept = 0, linetype = "dashed", alpha = 0.5) +
   ggplot2::coord_fixed(
@@ -145,10 +147,6 @@ fig <- ggplot2::ggplot() +
     legend.title = ggplot2::element_text(size = 10),
     legend.text = ggplot2::element_text(size = 9)
   ) +
-  ggplot2::guides(
-    shape = ggplot2::guide_legend(override.aes = list(size = 4), position = "right"),
-    linetype = ggplot2::guide_legend(position = "bottom")
-  ) +
   ggplot2::labs(
     x = "Study-level effect on debt increase outcomes (standardized)",
     y = "Study-level effect on savings increase outcomes (standardized)",
@@ -158,10 +156,14 @@ fig <- ggplot2::ggplot() +
 # 3 - output ----
 
 save_figure(fig, file.path("output/figures", paste0(stamp, "_figure_2_increase_outcomes")))
-data.table::fwrite(all_results, "output/tables/figure_2_all_subset_estimates.csv")
 data.table::fwrite(pooled_studies, "output/tables/figure_2_study_level_estimates.csv")
 data.table::fwrite(regressions, "output/tables/figure_2_regressions.csv")
-saveRDS(subset_results, "temp/figure_2_subset_results.rds")
+data.table::fwrite(full_sample_regression, "output/tables/figure_2_full_sample_regression.csv")
+data.table::fwrite(slope_difference, "output/tables/figure_2_fi_binary_slope_difference.csv")
+data.table::fwrite(fi_results$interaction_model, "output/tables/figure_2_fi_binary_interaction_model.csv")
+saveRDS(fi_results, "temp/figure_2_fi_binary_results.rds")
 
 print(fig)
 print(regressions)
+print(full_sample_regression)
+print(slope_difference)

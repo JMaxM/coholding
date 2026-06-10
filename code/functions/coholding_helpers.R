@@ -86,6 +86,8 @@ FI_GROUPS <- list(
   non_profit_mfis = c(30, 1, 38, 37, 41, 32, 27)
 )
 
+FI_BINARY_LEVELS <- c("No FI partner", "Any FI partner")
+
 ensure_project_dirs <- function() {
   dirs <- c(
     "input",
@@ -554,6 +556,128 @@ build_increase_subset_results <- function(
     all_results = all_results,
     pooled_studies = pooled_studies,
     regressions = regressions
+  )
+}
+
+classify_fi_binary <- function(study_id_num) {
+  dplyr::if_else(
+    study_id_num %in% unlist(FI_GROUPS, use.names = FALSE),
+    "Any FI partner",
+    "No FI partner"
+  )
+}
+
+build_increase_fi_binary_results <- function(
+  dataset,
+  debt_outcomes = COHOLDING_DEBT_OUTCOMES,
+  savings_outcomes = COHOLDING_SAVINGS_OUTCOMES
+) {
+  dat <- data.table::as.data.table(dataset) |>
+    dplyr::mutate(study_id_num = as.numeric(study_id))
+
+  debt_est <- dat |>
+    dplyr::filter(outcomesubsub %in% debt_outcomes) |>
+    study_ivw() |>
+    dplyr::rename(
+      pooled_effect_debt = pooled,
+      pooled_se_debt = se
+    )
+
+  savings_est <- dat |>
+    dplyr::filter(outcomesubsub %in% savings_outcomes) |>
+    study_ivw() |>
+    dplyr::rename(
+      pooled_effect_savings = pooled,
+      pooled_se_savings = se
+    )
+
+  pooled_studies <- debt_est |>
+    dplyr::select(study_id, author_short, pooled_effect_debt, pooled_se_debt) |>
+    dplyr::inner_join(
+      savings_est |>
+        dplyr::select(study_id, pooled_effect_savings, pooled_se_savings),
+      by = "study_id"
+    ) |>
+    dplyr::mutate(
+      study_id_num = as.numeric(study_id),
+      precision_weight = 1 / (pooled_se_debt^2 + pooled_se_savings^2),
+      fi_group = classify_fi_binary(study_id_num),
+      fi_group = factor(fi_group, levels = FI_BINARY_LEVELS)
+    )
+
+  interaction_fit <- stats::lm(
+    pooled_effect_savings ~ pooled_effect_debt * fi_group,
+    data = pooled_studies,
+    weights = precision_weight
+  )
+  interaction_summary <- summary(interaction_fit)
+  interaction_coefs <- stats::coef(interaction_fit)
+  interaction_vcov <- stats::vcov(interaction_fit)
+  residual_df <- stats::df.residual(interaction_fit)
+  interaction_term <- "pooled_effect_debt:fi_groupAny FI partner"
+
+  contrast_estimate <- function(contrast) {
+    estimate <- sum(contrast * interaction_coefs)
+    se <- sqrt(as.numeric(t(contrast) %*% interaction_vcov %*% contrast))
+    t_value <- estimate / se
+    p_value <- 2 * stats::pt(-abs(t_value), residual_df)
+    ci <- estimate + c(-1, 1) * stats::qt(0.975, residual_df) * se
+    list(estimate = estimate, se = se, t_value = t_value, p_value = p_value, ci = ci)
+  }
+
+  slope_vector <- function(label) {
+    contrast <- stats::setNames(rep(0, length(interaction_coefs)), names(interaction_coefs))
+    contrast["pooled_effect_debt"] <- 1
+    if (label == "Any FI partner") {
+      contrast[interaction_term] <- 1
+    }
+    contrast
+  }
+
+  intercept_vector <- function(label) {
+    contrast <- stats::setNames(rep(0, length(interaction_coefs)), names(interaction_coefs))
+    contrast["(Intercept)"] <- 1
+    if (label == "Any FI partner") {
+      contrast["fi_groupAny FI partner"] <- 1
+    }
+    contrast
+  }
+
+  regressions <- purrr::map_dfr(FI_BINARY_LEVELS, function(label) {
+    slope_info <- contrast_estimate(slope_vector(label))
+    intercept_info <- contrast_estimate(intercept_vector(label))
+    group_fit <- stats::lm(
+      pooled_effect_savings ~ pooled_effect_debt,
+      data = pooled_studies |> dplyr::filter(fi_group == label),
+      weights = precision_weight
+    )
+
+    tibble::tibble(
+      fi_group = label,
+      n_studies = sum(pooled_studies$fi_group == label),
+      slope = slope_info$estimate,
+      intercept = intercept_info$estimate,
+      slope_se = slope_info$se,
+      ci_lb = unname(slope_info$ci[1]),
+      ci_ub = unname(slope_info$ci[2]),
+      p_value = slope_info$p_value,
+      r2 = summary(group_fit)$r.squared
+    )
+  })
+
+  slope_difference <- tibble::tibble(
+    comparison = "Any FI partner vs No FI partner",
+    slope_difference = unname(stats::coef(interaction_fit)[interaction_term]),
+    se = unname(interaction_summary$coefficients[interaction_term, "Std. Error"]),
+    t_value = unname(interaction_summary$coefficients[interaction_term, "t value"]),
+    p_value = unname(interaction_summary$coefficients[interaction_term, "Pr(>|t|)"])
+  )
+
+  list(
+    pooled_studies = pooled_studies,
+    regressions = regressions,
+    interaction_model = broom::tidy(interaction_fit),
+    slope_difference = slope_difference
   )
 }
 
